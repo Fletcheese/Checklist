@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget colours, light mode; taken from the launcher icon (the FletchTunes slate fade and the check plus plus greens). Dark mode is values-night/widget_colors.xml. -->
+<resources>
+    <color name="widget_bg_start">#FFF7FAF8</color>
+    <color name="widget_bg_end">#FFE3EEE7</color>
+    <color name="widget_outline">#668DDBA5</color>
+    <color name="widget_text">#FF181C1F</color>
+    <color name="widget_accent">#FF1B6B40</color>
+    <color name="widget_pill">#2E3FAE6E</color>
+</resources>

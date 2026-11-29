@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget colours, dark mode: the launcher icon's own background fade (slate #3a434b to near-black #181c1f) and its greens. -->
+<resources>
+    <color name="widget_bg_start">#FF3A434B</color>
+    <color name="widget_bg_end">#FF181C1F</color>
+    <color name="widget_outline">#663FAE6E</color>
+    <color name="widget_text">#FFFFFFFF</color>
+    <color name="widget_accent">#FF8DDBA5</color>
+    <color name="widget_pill">#333FAE6E</color>
+</resources>

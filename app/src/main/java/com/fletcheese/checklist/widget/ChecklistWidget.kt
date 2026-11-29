@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.RemoteViews
 import com.fletcheese.checklist.MainActivity
 import com.fletcheese.checklist.R
@@ -92,8 +93,11 @@ class ChecklistWidget : AppWidgetProvider() {
                 val uncheckedCount = targetList.items.count { !it.isChecked }
                 val totalCount = targetList.items.size
                 views.setTextViewText(R.id.widget_list_progress, "$uncheckedCount / $totalCount")
+                views.setViewVisibility(R.id.widget_list_progress, View.VISIBLE)
             } else {
                 views.setTextViewText(R.id.widget_list_progress, "")
+                // The count sits in a pill; hide it rather than show an empty one.
+                views.setViewVisibility(R.id.widget_list_progress, View.GONE)
             }
 
             val intent = Intent(context, MainActivity::class.java).apply {

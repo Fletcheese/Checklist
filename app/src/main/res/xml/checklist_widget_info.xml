@@ -6,6 +6,8 @@
     android:targetCellHeight="1"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/checklist_widget_layout"
+    android:previewImage="@drawable/checklist_widget_preview_image"
+    android:previewLayout="@layout/checklist_widget_preview"
     android:resizeMode="none"
     android:widgetCategory="home_screen">
 </appwidget-provider>

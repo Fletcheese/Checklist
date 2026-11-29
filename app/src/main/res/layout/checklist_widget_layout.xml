@@ -1,38 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget, styled after the "check plus plus" launcher icon: its slate fade or a light green tint (night mode decides), the icon's mark as the header, the count in an icon-green pill. ChecklistWidget sets the two texts and the click on widget_root. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A1A"
+    android:background="@drawable/widget_background"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="4dp">
+    android:padding="5dp">
 
     <ImageView
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:src="@drawable/ic_launcher_foreground"
-        android:contentDescription="Checklist" />
+        android:layout_width="26dp"
+        android:layout_height="22dp"
+        android:layout_marginBottom="1dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_mark"
+        android:contentDescription="Checklist++" />
 
     <TextView
         android:id="@+id/widget_list_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center"
+        android:includeFontPadding="false"
+        android:lineSpacingMultiplier="0.95"
         android:maxLines="2"
         android:text="No lists"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:textColor="@color/widget_text"
+        android:textSize="14sp" />
 
     <TextView
         android:id="@+id/widget_list_progress"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/widget_progress_pill"
         android:gravity="center"
+        android:includeFontPadding="false"
+        android:paddingStart="8dp"
+        android:paddingTop="1dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="1dp"
         android:text=""
-        android:textColor="#4CAF50"
-        android:textSize="13sp"
+        android:textColor="@color/widget_accent"
+        android:textSize="12sp"
         android:textStyle="bold" />
 </LinearLayout>
