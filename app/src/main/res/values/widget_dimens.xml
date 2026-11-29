@@ -2,4 +2,6 @@
 <resources>
     <!-- Corner radius of the widget tile; Android 12+ uses the launcher's own widget radius (values-v31). -->
     <dimen name="widget_corner_radius">18dp</dimen>
+    <!-- The count panel sits 3dp inside the tile, so its bottom corners are the tile's radius less 3dp. -->
+    <dimen name="widget_panel_bottom_radius">15dp</dimen>
 </resources>

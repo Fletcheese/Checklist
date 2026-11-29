@@ -7,4 +7,5 @@
     <color name="widget_text">#FF181C1F</color>
     <color name="widget_accent">#FF1B6B40</color>
     <color name="widget_pill">#2E3FAE6E</color>
+    <color name="widget_pill_outline">#993FAE6E</color>
 </resources>
