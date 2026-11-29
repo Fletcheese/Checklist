@@ -1,38 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget, styled after the "check plus plus" launcher icon: its slate fade or a light green tint (night mode decides), the icon's mark as the header, and the count as a diagonal fraction in an icon-green panel that runs to the foot of the tile. The fraction: unchecked in the left half, top; total in the right half, bottom; a drawn slash between. The two rows overlap in height but not in width, which gives each number half the panel. Text autosizes (API 26+) so a 3-digit count never wraps. ChecklistWidget sets the texts and the click on widget_root. checklist_widget_preview.xml mirrors this; keep the two in step. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A1A"
-    android:gravity="center"
+    android:background="@drawable/widget_background"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="4dp">
+    android:paddingStart="3dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="3dp"
+    android:paddingBottom="3dp">
 
     <ImageView
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:src="@drawable/ic_launcher_foreground"
-        android:contentDescription="Checklist" />
+        android:layout_width="24dp"
+        android:layout_height="20dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_mark"
+        android:contentDescription="Checklist++" />
 
     <TextView
         android:id="@+id/widget_list_name"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:autoSizeMaxTextSize="14sp"
+        android:autoSizeMinTextSize="9sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
         android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center"
+        android:includeFontPadding="false"
         android:maxLines="2"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
         android:text="No lists"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:textColor="@color/widget_text"
+        android:textSize="13sp" />
 
-    <TextView
-        android:id="@+id/widget_list_progress"
+    <FrameLayout
+        android:id="@+id/widget_count"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text=""
-        android:textColor="#4CAF50"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+        android:layout_height="30dp"
+        android:background="@drawable/widget_progress_pill"
+        android:paddingStart="5dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="3dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_count_top"
+                android:layout_width="0dp"
+                android:layout_height="16dp"
+                android:layout_gravity="top"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="14sp"
+                android:autoSizeMinTextSize="6sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="end|center_vertical"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:paddingEnd="3dp"
+                android:text=""
+                android:textColor="@color/widget_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/widget_count_bottom"
+                android:layout_width="0dp"
+                android:layout_height="16dp"
+                android:layout_gravity="bottom"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="14sp"
+                android:autoSizeMinTextSize="6sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:paddingStart="3dp"
+                android:text=""
+                android:textColor="@color/widget_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="9dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_slash"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
 </LinearLayout>

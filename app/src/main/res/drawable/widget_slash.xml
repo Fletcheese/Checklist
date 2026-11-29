@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The diagonal stroke of the widget's fraction (bottom left to top right), drawn rather than typed so it can lean across both numbers. Stretched to its ImageView (fitXY). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="10dp"
+    android:height="30dp"
+    android:viewportWidth="10"
+    android:viewportHeight="30">
+    <path
+        android:pathData="M1.5,28.5 L8.5,1.5"
+        android:strokeColor="@color/widget_accent"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+</vector>
