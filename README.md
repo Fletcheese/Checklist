@@ -114,6 +114,25 @@ adb shell content call --uri content://com.fletcheese.checklist.provider --metho
 adb shell content call --uri content://com.fletcheese.checklist.provider --method add_item --extra list:s: --extra "item:s:oat\ milk"
 ```
 
+## Shared list (one list synced with a web page)
+
+One list (meant for the grocery list) can be synced with a small server so someone without the app can view and edit it from a web page. Every other list stays on the device only. It is **off** unless a hidden config file exists, and there is no UI for it.
+
+**Turning it on.** Put `files/shared-list/config.json` in the app's private storage: `{"url": "https://<server>", "token": "<app token>", "listId": "<list UUID, optional>"}`. Without `listId`, the list is the primary list when sync is first enabled (the widget's list, see "The primary list" above), remembered from then on. With a debuggable build, `tools/shared-list-config.ps1 -Serial <adb serial> -EnvFile <file with URL= and APP_TOKEN=> [-ListId <id>]` streams the file in over `adb exec-in run-as`, so the token never appears on a command line, then syncs once and prints the status. `-Disable` removes it. A release build cannot be configured this way (no `run-as`). The `files/shared-list/` folder is excluded from backups and device transfer.
+
+**What syncs.** Items: their id, text, checked flag, deletes (as tombstones), and the store-order sort string (only used by the page for ordering). Last write wins per item, by the time of the edit. Every write in the app goes through `ChecklistRepository.save()`, which diffs the shared list against the last-synced view in `files/shared-list/state.json` and queues what changed, so edits from the UI, the widget's list, voice add and offline edits all queue the same way. A sync pushes the queue, then pulls what changed on the server and applies it through the repository (which refreshes the widget). Syncs run on app open, every 30 s while the app is in front, half a second after a change, on a widget update (the widget now updates every 30 minutes), and before the provider answers `lists` or `add_item`, so a voice add sees items added on the web. The first sync merges the list with whatever the server already has (the server wins on any conflict).
+
+**Code.** `data/shared/SharedListModels.kt` (config, state, wire format, and the merge rules, unit tested in `SharedListMergeTest`) and `data/shared/SharedListSync.kt` (triggers, HTTP, applying changes). Hooks: `ChecklistRepository.save()`, `MainActivity.onResume/onPause`, `ChecklistWidget.onUpdate`, `ChecklistProvider`.
+
+**From adb.**
+
+```
+adb shell content call --uri content://com.fletcheese.checklist.provider --method shared_list_status
+adb shell content call --uri content://com.fletcheese.checklist.provider --method shared_list_sync
+```
+
+Both return `enabled`, `list_id`, `list_name`, `seq`, `dirty` (edits not yet sent), `last_sync_at` and `last_error`, never the token.
+
 ## Status
 
 Built for personal use and in daily use for grocery shopping for several months. No CI, tests, or contribution process — just a working personal tool.

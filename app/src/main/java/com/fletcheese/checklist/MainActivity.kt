@@ -24,6 +24,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.fletcheese.checklist.data.ChecklistRepository
+import com.fletcheese.checklist.data.shared.SharedListSync
 import com.fletcheese.checklist.ui.ArchiveScreen
 import com.fletcheese.checklist.ui.EditListScreen
 import com.fletcheese.checklist.ui.EditTemplateScreen
@@ -50,6 +51,16 @@ class MainActivity : ComponentActivity() {
                 ChecklistApp(intentState) { intentState = null }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        SharedListSync.onForeground(this)
+    }
+
+    override fun onPause() {
+        SharedListSync.onBackground()
+        super.onPause()
     }
 
     override fun onNewIntent(intent: Intent) {

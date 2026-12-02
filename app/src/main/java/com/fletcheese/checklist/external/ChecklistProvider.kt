@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.os.Process
 import com.fletcheese.checklist.data.ChecklistRepository
 import com.fletcheese.checklist.data.InstanceManager
+import com.fletcheese.checklist.data.shared.SharedListSync
 
 /**
  * Read-only view of the lists, plus a synchronous add-item call, for TalkToMe.
@@ -40,6 +41,8 @@ class ChecklistProvider : ContentProvider() {
         enforceCaller()
         if (uri.pathSegments.firstOrNull() != PATH_LISTS) return null
         val ctx = context ?: return null
+        // Pull the shared list first (if configured), so the counts include items added on the web.
+        SharedListSync.syncBlocking(ctx, SHARED_LIST_WAIT_MS)
         val rows = ExternalCommands.onMain {
             ChecklistRepository.initialize(ctx)
             val primary = ExternalCommands.primaryListId(ctx)
@@ -59,12 +62,27 @@ class ChecklistProvider : ContentProvider() {
         enforceCaller()
         val ctx = context ?: return null
         return when (method) {
-            METHOD_ADD_ITEM -> ExternalCommands.onMain {
-                ExternalCommands.addItem(
-                    ctx,
-                    extras?.getString(ExternalCommands.EXTRA_LIST),
-                    extras?.getString(ExternalCommands.EXTRA_ITEM)
-                )
+            METHOD_ADD_ITEM -> {
+                // Pull the shared list first, so "add milk" finds the milk Sarah already added. The add itself
+                // is queued and pushed by the save it causes.
+                SharedListSync.syncBlocking(ctx, SHARED_LIST_WAIT_MS)
+                ExternalCommands.onMain {
+                    ExternalCommands.addItem(
+                        ctx,
+                        extras?.getString(ExternalCommands.EXTRA_LIST),
+                        extras?.getString(ExternalCommands.EXTRA_ITEM)
+                    )
+                }
+            }
+            // For adb: sync now (waiting up to 15 s), then report; or just report. Never returns the token.
+            METHOD_SHARED_LIST_SYNC -> {
+                val finished = SharedListSync.syncBlocking(ctx, 15_000)
+                ExternalCommands.onMain { ChecklistRepository.initialize(ctx); SharedListSync.status(ctx) }
+                    .apply { putBoolean("sync_finished", finished) }
+            }
+            METHOD_SHARED_LIST_STATUS -> ExternalCommands.onMain {
+                ChecklistRepository.initialize(ctx)
+                SharedListSync.status(ctx)
             }
             else -> Bundle().apply {
                 putString(ExternalCommands.KEY_RESULT, ExternalCommands.RESULT_BAD_REQUEST)
@@ -86,6 +104,9 @@ class ChecklistProvider : ContentProvider() {
         const val AUTHORITY = "com.fletcheese.checklist.provider"
         const val PATH_LISTS = "lists"
         const val METHOD_ADD_ITEM = "add_item"
+        const val METHOD_SHARED_LIST_SYNC = "shared_list_sync"
+        const val METHOD_SHARED_LIST_STATUS = "shared_list_status"
+        private const val SHARED_LIST_WAIT_MS = 2500L
         private const val SHELL_UID = 2000
         private const val ROOT_UID = 0
         private val ALLOWED_PACKAGES = setOf("dev.fletcheese.talktome")

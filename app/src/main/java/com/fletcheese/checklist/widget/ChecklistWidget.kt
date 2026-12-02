@@ -7,16 +7,28 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.widget.RemoteViews
 import com.fletcheese.checklist.MainActivity
 import com.fletcheese.checklist.R
 import com.fletcheese.checklist.data.ChecklistRepository
+import com.fletcheese.checklist.data.shared.SharedListSync
+import java.util.concurrent.atomic.AtomicBoolean
 
 class ChecklistWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         for (appWidgetId in appWidgetIds) {
             updateAppWidget(context, appWidgetManager, appWidgetId)
+        }
+        // A widget update also pulls the shared list (if configured); applying it redraws the widget.
+        if (SharedListSync.isEnabled(context)) {
+            val pending = goAsync()
+            val finished = AtomicBoolean(false)
+            val done = { if (finished.compareAndSet(false, true)) pending.finish() }
+            SharedListSync.requestSync(context, 0) { done() }
+            Handler(Looper.getMainLooper()).postDelayed({ done() }, 9000)
         }
     }
 

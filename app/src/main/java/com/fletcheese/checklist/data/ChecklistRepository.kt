@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.fletcheese.checklist.data.shared.SharedListSync
 import com.fletcheese.checklist.widget.ChecklistWidget
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -94,7 +95,10 @@ object ChecklistRepository {
             )
             val json = jsonConfig.encodeToString(state)
             dataFile.writeText(json)
-            
+
+            // The shared list (off unless configured): queue what changed and schedule a sync.
+            appContext?.let { SharedListSync.onSaved(it) }
+
             // Refresh Widget
             appContext?.let { ChecklistWidget.updateAllWidgets(it) }
         } catch (e: Exception) {
